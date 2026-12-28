@@ -1,25 +1,44 @@
 {
   "expo": {
-    "name": "study-vault",
+    "name": "حقيبتي الدراسية",
     "slug": "study-vault",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSCameraUsageDescription": "نحتاج إذن الكاميرا لتصوير المحاضرات والسبورة وحفظها داخل موادك الدراسية.",
+        "NSPhotoLibraryUsageDescription": "نحتاج إذن معرض الصور لاختيار صور الملخصات والمحاضرات وحفظها داخل التطبيق."
+      }
     },
     "android": {
+      "package": "com.studyvault.app",
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#4F46E5",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
+      "permissions": [
+        "CAMERA",
+        "READ_MEDIA_IMAGES"
+      ],
       "predictiveBackGestureEnabled": false
     },
     "web": {
       "favicon": "./assets/favicon.png"
-    }
+    },
+    "plugins": [
+      "expo-sharing",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "نحتاج إذن الوصول إلى الصور لحفظ صور المحاضرات داخل التطبيق.",
+          "cameraPermission": "نحتاج إذن الكاميرا لتصوير السبورة والملخصات مباشرة."
+        }
+      ]
+    ]
   }
 }

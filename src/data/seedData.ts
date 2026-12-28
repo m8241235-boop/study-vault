@@ -1,0 +1,206 @@
+import { StudyDataState } from '../types';
+
+function isoDaysFromNow(days: number): string {
+  const d = new Date();
+  d.setDate(d.getDate() + days);
+  const year = d.getFullYear();
+  const month = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+}
+
+export const SEED_DATA: StudyDataState = {
+  activeSemesterId: 'sem_1',
+  semesters: [
+    {
+      id: 'sem_1',
+      name: 'الفصل الدراسي الأول',
+      year: '2026 / 2027',
+      isActive: true,
+      createdAt: '2026-09-20T09:00:00.000Z',
+    },
+    {
+      id: 'sem_2',
+      name: 'الفصل الدراسي الثاني',
+      year: '2026 / 2027',
+      isActive: false,
+      createdAt: '2026-09-20T09:05:00.000Z',
+    },
+  ],
+  subjects: [
+    {
+      id: 'sub_1',
+      semesterId: 'sem_1',
+      name: 'هياكل البيانات والخوارزميات',
+      code: 'CS201',
+      professor: 'د. أحمد محمود',
+      room: 'مدرج 3',
+      color: '#4F46E5',
+      icon: 'code-slash',
+      creditHours: 3,
+      createdAt: '2026-09-21T08:00:00.000Z',
+    },
+    {
+      id: 'sub_2',
+      semesterId: 'sem_1',
+      name: 'قواعد البيانات',
+      code: 'CS215',
+      professor: 'د. سارة علي',
+      room: 'قاعة 104',
+      color: '#0EA5E9',
+      icon: 'layers',
+      creditHours: 3,
+      createdAt: '2026-09-21T08:05:00.000Z',
+    },
+    {
+      id: 'sub_3',
+      semesterId: 'sem_1',
+      name: 'الرياضيات المتقطعة',
+      code: 'MATH204',
+      professor: 'د. خالد حسن',
+      room: 'مدرج 1',
+      color: '#10B981',
+      icon: 'calculator',
+      creditHours: 3,
+      createdAt: '2026-09-21T08:10:00.000Z',
+    },
+    {
+      id: 'sub_4',
+      semesterId: 'sem_1',
+      name: 'نظم التشغيل',
+      code: 'CS220',
+      professor: 'د. منى إبراهيم',
+      room: 'معمل 2',
+      color: '#F59E0B',
+      icon: 'hardware-chip',
+      creditHours: 3,
+      createdAt: '2026-09-21T08:15:00.000Z',
+    },
+  ],
+  files: [],
+  notes: [
+    {
+      id: 'note_1',
+      subjectId: 'sub_1',
+      title: 'ملخص التعقيد الزمني Big-O',
+      content:
+        '• O(1): زمن ثابت مثل الوصول لعنصر في المصفوفة.\n• O(log n): البحث الثنائي Binary Search.\n• O(n): حلقة واحدة تمر على جميع العناصر.\n• O(n log n): Merge Sort و Quick Sort في الحالة المتوسطة.\n• O(n²): الحلقات المتداخلة مثل Bubble Sort.\n\nملاحظة للامتحان: ركز على مقارنة أسوأ حالة ومتوسط حالة لكل خوارزمية فرز.',
+      lectureNumber: 'محاضرة 2',
+      tags: ['ملخص', 'امتحان', 'مهم'],
+      isPinned: true,
+      createdAt: '2026-10-01T10:00:00.000Z',
+      updatedAt: '2026-10-02T14:30:00.000Z',
+    },
+    {
+      id: 'note_2',
+      subjectId: 'sub_2',
+      title: 'قواعد التطبيع Normalization',
+      content:
+        '1NF: إزالة القيم المتعددة من كل خلية (Atomic Values).\n2NF: تحقيق 1NF + إزالة الاعتماد الجزئي على المفتاح الأساسي.\n3NF: تحقيق 2NF + إزالة الاعتماد المتعدي (Transitive Dependency).\n\nتذكر: كل جدول يجب أن يمثل كياناً واحداً بوضوح.',
+      lectureNumber: 'محاضرة 4',
+      tags: ['ملخص', 'مراجعة'],
+      isPinned: false,
+      createdAt: '2026-10-05T11:20:00.000Z',
+      updatedAt: '2026-10-05T11:20:00.000Z',
+    },
+    {
+      id: 'note_3',
+      subjectId: 'sub_3',
+      title: 'قوانين المنطق الرياضي',
+      content:
+        '• قانون دي مورجان:\n  ¬(P ∧ Q) ≡ ¬P ∨ ¬Q\n  ¬(P ∨ Q) ≡ ¬P ∧ ¬Q\n• الشرطية:\n  P → Q ≡ ¬P ∨ Q',
+      lectureNumber: 'محاضرة 1',
+      tags: ['محاضرة', 'مهم'],
+      isPinned: false,
+      createdAt: '2026-09-28T09:00:00.000Z',
+      updatedAt: '2026-09-28T09:00:00.000Z',
+    },
+  ],
+  schedule: [
+    {
+      id: 'sch_1',
+      subjectId: 'sub_1',
+      dayOfWeek: new Date().getDay(),
+      startTime: '09:00',
+      endTime: '10:30',
+      room: 'مدرج 3',
+      type: 'lecture',
+    },
+    {
+      id: 'sch_2',
+      subjectId: 'sub_2',
+      dayOfWeek: new Date().getDay(),
+      startTime: '11:00',
+      endTime: '12:30',
+      room: 'معمل 4',
+      type: 'lab',
+    },
+    {
+      id: 'sch_3',
+      subjectId: 'sub_3',
+      dayOfWeek: 1,
+      startTime: '10:00',
+      endTime: '11:30',
+      room: 'مدرج 1',
+      type: 'lecture',
+    },
+    {
+      id: 'sch_4',
+      subjectId: 'sub_4',
+      dayOfWeek: 2,
+      startTime: '12:00',
+      endTime: '13:30',
+      room: 'معمل 2',
+      type: 'section',
+    },
+  ],
+  exams: [
+    {
+      id: 'ex_1',
+      subjectId: 'sub_1',
+      title: 'امتحان منتصف الفصل (Midterm)',
+      date: isoDaysFromNow(5),
+      time: '10:00',
+      room: 'مدرج 3',
+      notes: 'يشمل الفصول من 1 إلى 4 + الخوارزميات',
+    },
+    {
+      id: 'ex_2',
+      subjectId: 'sub_2',
+      title: 'كويز عملي SQL',
+      date: isoDaysFromNow(2),
+      time: '11:30',
+      room: 'معمل 4',
+      notes: 'مراجعة أوامر JOIN و GROUP BY',
+    },
+  ],
+  tasks: [
+    {
+      id: 'task_1',
+      subjectId: 'sub_1',
+      title: 'حل شيت 2 في هياكل البيانات',
+      dueDate: isoDaysFromNow(1),
+      priority: 'high',
+      completed: false,
+      createdAt: '2026-12-20T10:00:00.000Z',
+    },
+    {
+      id: 'task_2',
+      subjectId: 'sub_2',
+      title: 'تصميم مخطط ER لمشروع قواعد البيانات',
+      dueDate: isoDaysFromNow(4),
+      priority: 'medium',
+      completed: false,
+      createdAt: '2026-12-21T12:00:00.000Z',
+    },
+    {
+      id: 'task_3',
+      subjectId: 'sub_3',
+      title: 'رفع ملخص المحاضرة الثالثة',
+      dueDate: isoDaysFromNow(3),
+      priority: 'low',
+      completed: true,
+      createdAt: '2026-12-18T14:00:00.000Z',
+    },
+  ],
+};
